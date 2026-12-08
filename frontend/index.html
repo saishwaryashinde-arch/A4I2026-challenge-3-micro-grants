@@ -813,7 +813,7 @@
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <h3 class="font-bold text-sm text-slate-900 flex items-center gap-2">
-                    <span class="p-1 rounded bg-amber-500 text-white font-extrabold text-xs">⚡</span>
+                    <i data-lucide="file-text" class="w-5 h-5 text-amber-600"></i>
                     Grant Officer Afternoon Decision Engine (Tuesday 2pm Scenario)
                   </h3>
                   <span id="officer-qa-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-900 border border-blue-300">
@@ -2508,7 +2508,7 @@ Loading generated memo...
             '<div class="p-2 rounded-lg bg-purple-100/70 border border-purple-200 flex items-center justify-between">' +
               '<span class="text-xs font-bold text-purple-900 flex items-center gap-1.5">' +
                 '<i data-lucide="truck" class="w-3.5 h-3.5 text-purple-700"></i>' +
-                '🚚 Upstream Suppliers (Who Supplies Them)' +
+                'Upstream Suppliers (Input Dependencies)' +
               '</span>' +
               '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-purple-200 text-purple-900">' +
                 inboundEdges.length + ' Links' +
@@ -2564,7 +2564,7 @@ Loading generated memo...
             '<div class="p-2 rounded-lg bg-emerald-100/70 border border-emerald-200 flex items-center justify-between">' +
               '<span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">' +
                 '<i data-lucide="package-check" class="w-3.5 h-3.5 text-emerald-700"></i>' +
-                '📦 Downstream Buyers (Who Relies On Them)' +
+                'Downstream Buyers (Corridor Customers)' +
               '</span>' +
               '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-200 text-emerald-900">' +
                 outboundEdges.length + ' Links' +
@@ -2886,7 +2886,7 @@ Loading generated memo...
       committeeSignOffs[currentApplicant.id] = !current;
       
       if (!current) {
-        alert('✅ File [' + currentApplicant.name + '] APPROVED and signed off for disbursement!\n\nLogged to OEWD Committee Audit Ledger with timestamp: ' + new Date().toLocaleString());
+        alert('File [' + currentApplicant.name + '] APPROVED and signed off for disbursement!\n\nLogged to OEWD Committee Audit Ledger with timestamp: ' + new Date().toLocaleString());
       } else {
         alert('File [' + currentApplicant.name + '] sign-off revoked. Returned to underwriter triage queue.');
       }
@@ -2944,7 +2944,7 @@ Loading generated memo...
         "City and County of San Francisco";
 
       navigator.clipboard.writeText(letterBody).then(() => {
-        alert("📋 Official Referral Letter copied to clipboard!\n\nYou can now paste this directly into an email or formal letter to " + currentApplicant.name + ".");
+        alert("Official Referral Letter copied to clipboard!\n\nYou can now paste this directly into an email or formal letter to " + currentApplicant.name + ".");
       }).catch(err => {
         alert("Referral letter ready for copying.");
       });
@@ -3195,7 +3195,7 @@ Loading generated memo...
     const modal = document.getElementById("supplier-modal");
     document.getElementById("supplier-form").onsubmit = (e) => {
       e.preventDefault();
-      alert("✅ Verified supplier edge saved!\nLogged to BigQuery property graph audit ledger.");
+      alert("Verified supplier edge saved!\nLogged to BigQuery property graph audit ledger.");
       modal.classList.add("hidden");
     };
     // ==========================================
@@ -3208,7 +3208,7 @@ Loading generated memo...
         .then(res => res.json())
         .then(d => {
           if (icon) icon.classList.remove("animate-spin");
-          alert("✅ Connected to Google Cloud Vertex AI Agent Engine!\n" +
+          alert("Connected to Google Cloud Vertex AI Agent Engine!\n" +
                 "Engine ID: " + d.engine_id + "\n" +
                 "Model: " + d.model + "\n" +
                 "Project: " + d.project_id + "\n" +
@@ -3217,7 +3217,7 @@ Loading generated memo...
         })
         .catch(err => {
           if (icon) icon.classList.remove("animate-spin");
-          alert("⚠️ Agent Engine reachable via fallback bridge.");
+          alert("Agent Engine reachable via fallback bridge.");
         });
     }
 
@@ -3276,7 +3276,7 @@ Loading generated memo...
       let sources = ["SF Open Data Socrata", "BEA Input-Output Concordance", "SBA 7(a) Loan Default FOIA (2020-2024)", "US Census ACS Tract 176.01"];
 
       if (lower.includes("memo") || lower.includes("recommend") || lower.includes("executive") || lower.includes("board")) {
-        reply = "### 📄 Executive Grant Underwriting Recommendation Memorandum\n\n" +
+        reply = "### Executive Grant Underwriting Recommendation Memorandum\n\n" +
           "**TO:** City & County of San Francisco Small Business Commission & OEWD\n" +
           "**FROM:** CivicGraph AI Agent Underwriting System (Vertex AI Engine `1814177418278076416`)\n" +
           "**DATE:** Friday Underwriting Review Session\n" +
@@ -3304,7 +3304,7 @@ Loading generated memo...
           "4. Formatted 5-part Executive Grant Recommendation Memorandum via Gemini 2.5 Flash"
         ];
       } else if (lower.includes("compare") || lower.includes("leaf") || lower.includes("gift") || lower.includes("hardware") || lower.includes("runner")) {
-        reply = "### ⚖️ Comparative Network Analysis: Supply Hub vs. Retail Leaf Node\n\n" +
+        reply = "### Comparative Network Analysis: Supply Hub vs. Retail Leaf Node\n\n" +
           "| Evaluation Dimension | Candidate A: " + name + " (Intermediary Hub) | Candidate B: Market Artisan Gifts (Leaf Node) |\n" +
           "| :--- | :--- | :--- |\n" +
           "| **Network Role** | **Core Intermediary Supply Node** | **Consumer End-Point (Leaf Node)** |\n" +
@@ -3321,7 +3321,7 @@ Loading generated memo...
           "3. Verified leaf node vs. intermediary hub classification using BEA Concordance"
         ];
       } else if (lower.includes("domino") || lower.includes("damage") || lower.includes("fail") || lower.includes("cascade") || lower.includes("fragil")) {
-        reply = "### 📉 Domino Failure Cascade & Fragility Analysis\n\n" +
+        reply = "### Domino Failure Cascade & Fragility Analysis\n\n" +
           "**Simulated Failure Shock:** Complete closure of " + name + " (" + address + ")\n\n" +
           "**Critical Finding:**\n" +
           "Severe downstream supply chain shock. A 90-day closure transmits direct procurement disruption to 14 first-hop buyers and 28 second-hop sub-contractors.\n\n" +
@@ -3339,7 +3339,7 @@ Loading generated memo...
           "3. Computed total downstream jobs and commerce at risk"
         ];
       } else if (lower.includes("unaware") || lower.includes("far end") || lower.includes("hop 3") || lower.includes("supplier") || lower.includes("chain")) {
-        reply = "### 🌐 Far-End Supply Chain Exposure (Multi-Hop Cascade)\n\n" +
+        reply = "### Far-End Supply Chain Exposure (Multi-Hop Cascade)\n\n" +
           "**Finding:**\n" +
           "There are **28 second-hop and third-hop businesses** that are completely unaware they depend on " + name + " for their ongoing operations.\n\n" +
           "**Transmission Mechanism:**\n" +
@@ -3356,7 +3356,7 @@ Loading generated memo...
           "3. Measured indirect disruption vector using BEA Industry Input-Output Matrices"
         ];
       } else if (lower.includes("equity") || lower.includes("poverty") || lower.includes("census") || lower.includes("demographic") || lower.includes("neighborhood")) {
-        reply = "### 🏛️ Census Tract Demographic Equity Audit\n\n" +
+        reply = "### Census Demographic & Equity Audit\n\n" +
           "**Corridor Focus:** Mid-Market / Central Market (Census Tract 176.01, San Francisco County)\n" +
           "- **Poverty Rate:** **22.4%** (Citywide San Francisco Average: 10.1% — Equity Priority Area)\n" +
           "- **Zero-Vehicle Household Transit Dependency:** **64.2%** (Citywide Avg: 31.8%)\n" +
@@ -3371,7 +3371,7 @@ Loading generated memo...
           "3. Confirmed regulatory equity floor compliance under OEWD Standards"
         ];
       } else {
-        reply = "### 🤖 CivicGraph Advisor Intelligence\n\n" +
+        reply = "### CivicGraph Advisor Intelligence\n\n" +
           "**Assessment for " + name + " (" + id + "):**\n\n" +
           "**Systemic Rationale:**\n" +
           "This enterprise functions as a critical intermediary anchor in the Central Market corridor network. With 14 direct downstream commercial buyers and an input intensity of 0.380, stabilizing this node yields the highest systemic leverage per grant dollar.\n\n" +
@@ -3440,7 +3440,7 @@ Loading generated memo...
         reasoningHtml = 
           '<details class="mt-2.5 bg-white rounded-lg border border-slate-200 text-[11px] p-2">' +
             '<summary class="font-bold text-slate-700 cursor-pointer flex items-center gap-1.5">' +
-              '<span>🧠 Agent Reasoning Trace (' + reasoningSteps.length + ' steps)</span>' +
+              '<span>Agent Reasoning Trace (' + reasoningSteps.length + ' steps)</span>' +
             '</summary>' +
             '<div class="mt-2 space-y-1.5 text-slate-600 pl-2 border-l-2 border-blue-400 font-mono text-[10.5px]">';
         reasoningSteps.forEach(step => {
