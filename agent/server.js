@@ -216,7 +216,7 @@ const server = http.createServer((req, res) => {
         try {
           const parsed = JSON.parse(body);
           msg = parsed.message || parsed.query || "";
-          applicantId = parsed.applicantId || parsed.target || null;
+          applicantId = parsed.applicant_id || parsed.applicantId || parsed.target || null;
         } catch(e) {}
         const result = handleQuery(msg, applicantId);
         res.writeHead(200, { "Content-Type": "application/json" });
